@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+  <meta name="theme-color" content="#ffffff">
+  <meta name="description" content="Günlük rutinlerini takip et.">
+  <title>My Daily Life</title>
+  <link rel="manifest" href="manifest.json">
+  <link rel="icon" href="favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <div class="app-shell">
+    <header class="app-header">
+      <div>
+        <p class="eyebrow">Günlük rutin</p>
+        <h1>My Daily Life</h1>
+      </div>
+      <p id="current-date" class="current-date" aria-live="polite"></p>
+    </header>
+
+    <main class="app-main">
+      <section id="view-today" class="view active" aria-labelledby="today-title">
+        <h2 id="today-title" class="sr-only">Bugün</h2>
+        <article class="progress-card">
+          <p class="section-label">Bugünkü ilerleme</p>
+          <div class="progress-summary">
+            <strong id="progress-count">0 / 0 tamamlandı</strong>
+            <span id="progress-percentage">%0</span>
+          </div>
+          <div class="progress-track" aria-label="Günlük ilerleme">
+            <div id="progress-bar" class="progress-bar" style="width: 0%"></div>
+          </div>
+        </article>
+        <div id="today-task-list" class="task-list" aria-live="polite"></div>
+      </section>
+
+      <section id="view-history" class="view" aria-labelledby="history-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Son 30 gün</p>
+            <h2 id="history-title">Geçmiş</h2>
+          </div>
+        </div>
+        <div id="history-list" class="history-list"></div>
+      </section>
+
+      <section id="view-routines" class="view" aria-labelledby="routines-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Düzenle</p>
+            <h2 id="routines-title">Rutinler</h2>
+          </div>
+        </div>
+        <form id="task-form" class="task-form">
+          <label for="task-title">Yeni görev</label>
+          <div class="input-row">
+            <input id="task-title" name="taskTitle" type="text" maxlength="120" autocomplete="off" placeholder="Görev adını yaz" required>
+            <button type="submit" class="primary-button">Ekle</button>
+          </div>
+        </form>
+        <div id="routine-list" class="task-list"></div>
+      </section>
+
+      <section id="view-settings" class="view" aria-labelledby="settings-title" hidden>
+        <div class="section-heading">
+          <div>
+            <p class="eyebrow">Tercihler</p>
+            <h2 id="settings-title">Ayarlar</h2>
+          </div>
+        </div>
+
+        <div class="settings-card">
+          <fieldset>
+            <legend>Tema</legend>
+            <div class="theme-options">
+              <label><input type="radio" name="theme" value="light"> Açık</label>
+              <label><input type="radio" name="theme" value="dark"> Koyu</label>
+              <label><input type="radio" name="theme" value="system"> Sistem</label>
+            </div>
+          </fieldset>
+        </div>
+
+        <div class="settings-card action-list">
+          <button id="export-button" type="button" class="secondary-button">Verileri dışa aktar</button>
+          <label for="import-file" class="secondary-button file-button">Verileri içe aktar</label>
+          <input id="import-file" type="file" accept="application/json,.json" hidden>
+          <button id="reset-button" type="button" class="danger-button">Tüm verileri sıfırla</button>
+        </div>
+      </section>
+    </main>
+
+    <nav class="bottom-nav" aria-label="Ana menü">
+      <button type="button" class="nav-button active" data-view="today" aria-label="Bugün ekranını aç">Bugün</button>
+      <button type="button" class="nav-button" data-view="history" aria-label="Geçmiş ekranını aç">Geçmiş</button>
+      <button type="button" class="nav-button" data-view="routines" aria-label="Rutinler ekranını aç">Rutinler</button>
+      <button type="button" class="nav-button" data-view="settings" aria-label="Ayarlar ekranını aç">Ayarlar</button>
+    </nav>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" aria-atomic="true"></div>
+
+  <script src="app.js" defer></script>
+</body>
+</html>
